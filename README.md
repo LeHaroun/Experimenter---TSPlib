@@ -11,6 +11,8 @@ A Windows desktop (WPF) benchmarking tool for running batches of **Ant Colony Op
 - [Usage](#usage)
 - [Excel Template Layout](#excel-template-layout)
 - [ACO Parameters](#aco-parameters)
+- [Examples & Results](#examples--results)
+- [Documentation](#documentation)
 - [Project Structure](#project-structure)
 - [Contributing](#contributing)
 - [License](#license)
@@ -44,7 +46,7 @@ A Windows desktop (WPF) benchmarking tool for running batches of **Ant Colony Op
 git clone https://github.com/LeHaroun/Experimenter---TSPlib.git
 ```
 
-Open `Experimenter.sln` in Visual Studio, build the solution, and run the `Experimenter` project. The required libraries (`TspLibNet`, `HeuristicLab.*`, `ICSharpCode.SharpZipLib`) are referenced from the project's `bin/Debug` folder.
+Open `Experimenter.sln` in Visual Studio, build the solution, and run the `Experimenter` project. The required libraries (`TspLibNet`, `HeuristicLab.*`, `ICSharpCode.SharpZipLib`) are shipped in `Experimenter/bin/Debug`; if the build cannot resolve the `HintPath` entries in `Experimenter.csproj`, re-point them there. See the [usage guide](docs/usage.md) for details.
 
 ## Usage
 
@@ -69,7 +71,7 @@ The first worksheet is used. Experiments start at **row 6** and continue until t
 | G | Rho (ρ) | number | Pheromone evaporation rate |
 | H | Q | number | Pheromone deposit constant |
 | I | Max time | integer | Number of iterations (ACO time steps) |
-| J | Time | output | Time value reported by the solver |
+| J | Time | output | Iteration at which the best tour was last improved |
 | K | Best initial | output | Length of the initial best tour |
 | L | Best | output | Length of the best tour found |
 | M | Improvement (%) | output | `(Best initial − Best) / Best initial × 100` |
@@ -85,17 +87,35 @@ The first worksheet is used. Experiments start at **row 6** and continue until t
 | Ants | More ants explore more tours per iteration at higher cost |
 | Max time | Number of iterations before the search stops |
 
+## Examples & Results
+
+- [`examples/sample-10.tsp`](examples/sample-10.tsp) — a tiny 10-city TSPLIB instance for smoke tests.
+- [`examples/experiments-template.csv`](examples/experiments-template.csv) — the experiment sheet layout, ready to paste into Excel (header on row 5, data from row 6).
+- [`results/`](results/README.md) — example result sheet and chart (illustrative numbers). Generate your own chart with `python tools/plot_results.py results.csv chart.svg` (standard library only).
+
+![Improvement per experiment](results/sample-improvement.svg)
+
+## Documentation
+
+- [Usage guide](docs/usage.md) — build, prepare the sheet, run, chart, known limitations
+- [Experiment cases](docs/experiment-cases.md) — suggested parameter studies and how to read results
+- [Architecture](docs/architecture.md) — components and algorithm summary
+
 ## Project Structure
 
 ```
 Experimenter.sln
-Experimenter/
+Experimenter/                     # WPF application
 ├── MainWindow.xaml(.cs)          # Drag-and-drop UI and Excel read/write logic
 ├── Ant_Colony_Optim.cs           # Base ACO implementation
 ├── Ant_Colony_Optim_TSP.cs       # ACO solver used by the UI (TSPLIB instances)
 ├── Dynamic_Ant_Colony_Optim.cs   # Dynamic ACO variant
 ├── ParseJson.cs                  # Helper for parsing distance values from JSON
 └── Properties/                   # Assembly info and settings
+docs/                             # Usage, experiment cases, architecture
+examples/                         # Sample instance and experiment sheet
+results/                          # Example results and chart
+tools/plot_results.py             # CSV -> SVG chart
 ```
 
 To switch solver variants, change the solver instantiated in `ReadFile` in `MainWindow.xaml.cs`.

@@ -1,0 +1,4 @@
+Experiment,Instance (path),Cities,Ants,Alpha,Beta,Rho,Q,Max time,Time,Best initial,Best,Improvement (%)
+1,examples/sample-10.tsp,10,10,3,2,0.01,2,100,,,,
+2,examples/sample-10.tsp,10,10,1,5,0.01,2,100,,,,
+3,examples/sample-10.tsp,10,20,1,5,0.05,2,100,,,,
