@@ -69,45 +69,6 @@ namespace Experimenter
 		}
 
 
-		private void OpenExcel(string file)
-		{
-
-			Microsoft.Office.Interop.Excel.Application xlApp = new Microsoft.Office.Interop.Excel.Application();
-
-			if (xlApp == null)
-			{
-				InformationLabel.Content = "EXCEL could not be started";
-				return;
-			}
-			xlApp.Visible = true;
-
-			Workbook wb = xlApp.Workbooks.Add(XlWBATemplate.xlWBATWorksheet);
-			Worksheet ws = (Worksheet)wb.Worksheets[1];
-
-			if (ws == null)
-			{
-				InformationLabel.Content = "Worksheet could not be created";
-			}
-
-			// Select the Excel cells, in the range c1 to c7 in the worksheet.
-			Range aRange = ws.get_Range("C1", "C7");
-
-			if (aRange == null)
-			{
-				InformationLabel.Content = "Could not get a range";
-			}
-
-			// Fill the cells in the C1 to C7 range of the worksheet with the number 6.
-			Object[] args = new Object[1];
-			args[0] = 6;
-			aRange.GetType().InvokeMember("Value", BindingFlags.SetProperty, null, aRange, args);
-
-			// Change the cells in the C1 to C7 range of the worksheet to the number 8.
-			aRange.Value2 = 8;
-
-
-		}
-
 		private void ReadFile(string file)
 		{
 
@@ -144,7 +105,6 @@ namespace Experimenter
 
 			for (int i = 6; i < 6 + N_Experiments  ; i++)
 			{
-			  //System.Threading.
 				string dir ;
 			  double alpha, beta, rho, Q; 
 
@@ -159,10 +119,7 @@ namespace Experimenter
 			  maxTime = Convert.ToInt32(xlWorkSheet.get_Range(str("I", i), str("I", i)).Value2);
 
 			  Ant_Colony_Optim_TSP ACO = new Ant_Colony_Optim_TSP(dir, alpha, beta, rho, Q, numCities, numAnts, maxTime);
-				
-				//Ant_Colony_Optim ACO = new Ant_Colony_Optim(dir, alpha, beta, rho, Q, numCities, numAnts, maxTime);
-
-				//Dynamic_Ant_Colony_Optim ACO = new Dynamic_Ant_Colony_Optim(dir, alpha, beta, rho, Q, numCities, numAnts, maxTime);
+				// Alternative solvers: Ant_Colony_Optim, Dynamic_Ant_Colony_Optim (same constructor signature)
 
 				xlWorkSheet.Cells[i, 10] = ACO.Time ;
 

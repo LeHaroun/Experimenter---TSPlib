@@ -1,0 +1,6 @@
+experiment,instance,cities,ants,alpha,beta,rho,Q,max_time,time,best_initial,best,improvement_pct
+1,examples/sample-10.tsp,10,10,3,2,0.01,2,100,41,2290.4,1923.6,16.0
+2,examples/sample-10.tsp,10,10,1,5,0.01,2,100,27,2290.4,1851.2,19.2
+3,examples/sample-10.tsp,10,20,1,5,0.05,2,100,19,2290.4,1812.7,20.9
+4,examples/sample-10.tsp,10,20,2,3,0.1,1,200,23,2290.4,1812.7,20.9
+5,examples/sample-10.tsp,10,50,1,5,0.05,2,200,11,2290.4,1812.7,20.9

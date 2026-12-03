@@ -1,0 +1,15 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.vshost.*
+[Bb]in/
+[Oo]bj/
+!lib/
+
+# Python
+__pycache__/
+*.pyc
+
+# Excel temp files
+~$*

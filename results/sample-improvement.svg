@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" font-family="sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="28" font-size="16" font-weight="bold">ACO improvement per experiment</text>
+<line x1="70" y1="330.0" x2="740" y2="330.0" stroke="#ddd"/>
+<text x="64" y="334.0" text-anchor="end">0%</text>
+<line x1="70" y1="274.0" x2="740" y2="274.0" stroke="#ddd"/>
+<text x="64" y="278.0" text-anchor="end">4%</text>
+<line x1="70" y1="218.0" x2="740" y2="218.0" stroke="#ddd"/>
+<text x="64" y="222.0" text-anchor="end">8%</text>
+<line x1="70" y1="162.0" x2="740" y2="162.0" stroke="#ddd"/>
+<text x="64" y="166.0" text-anchor="end">13%</text>
+<line x1="70" y1="106.0" x2="740" y2="106.0" stroke="#ddd"/>
+<text x="64" y="110.0" text-anchor="end">17%</text>
+<line x1="70" y1="50.0" x2="740" y2="50.0" stroke="#ddd"/>
+<text x="64" y="54.0" text-anchor="end">21%</text>
+<rect x="96.8" y="115.6" width="80.4" height="214.4" fill="#3b7dd8"/>
+<text x="137.0" y="111.6" text-anchor="middle">16.0%</text>
+<text x="137.0" y="348.0" text-anchor="middle">Exp. 1</text>
+<rect x="230.8" y="72.8" width="80.4" height="257.2" fill="#3b7dd8"/>
+<text x="271.0" y="68.8" text-anchor="middle">19.2%</text>
+<text x="271.0" y="348.0" text-anchor="middle">Exp. 2</text>
+<rect x="364.8" y="50.0" width="80.4" height="280.0" fill="#3b7dd8"/>
+<text x="405.0" y="46.0" text-anchor="middle">20.9%</text>
+<text x="405.0" y="348.0" text-anchor="middle">Exp. 3</text>
+<rect x="498.8" y="50.0" width="80.4" height="280.0" fill="#3b7dd8"/>
+<text x="539.0" y="46.0" text-anchor="middle">20.9%</text>
+<text x="539.0" y="348.0" text-anchor="middle">Exp. 4</text>
+<rect x="632.8" y="50.0" width="80.4" height="280.0" fill="#3b7dd8"/>
+<text x="673.0" y="46.0" text-anchor="middle">20.9%</text>
+<text x="673.0" y="348.0" text-anchor="middle">Exp. 5</text>
+<text x="14" y="190" transform="rotate(-90 14 190)" text-anchor="middle">Improvement over initial tour (%)</text>
+</svg>
